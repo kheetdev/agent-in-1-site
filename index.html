@@ -386,10 +386,15 @@ ul,ol{margin:0;padding:0;list-style:none}
   .hero h1{font-size:clamp(2.2rem,9vw,3rem)}
   .facts{gap:18px}
   .facts b{font-size:.92rem}
-  .grid--4{grid-template-columns:1fr}
+  .grid--4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card{padding:20px 18px 22px}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .facts b{font-size:.9rem}
+  .facts span{font-size:.72rem}
   .app{grid-template-columns:minmax(0,1fr)}
   .app__rail,.app__list{display:none}
   .device{max-width:100%}
+  .app{min-height:300px}
   .hero__stage{min-height:330px}
   .float--msg{display:none}
   .source__facts{grid-template-columns:1fr}
@@ -408,6 +413,17 @@ html[dir="rtl"] .msg__time{text-align:start}
 html[dir="rtl"] .nav a::after{transform-origin:right}
 
 .agents__ring::after{content:"";position:absolute;inset:44px;border-radius:50%;border:1px dashed rgba(127,176,255,.14)}
+
+/* RTL typographic corrections: Arabic needs more leading */
+html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3{letter-spacing:0}
+html[dir="rtl"] .hero h1{line-height:1.24;font-size:clamp(2.3rem,4.9vw,3.9rem)}
+html[dir="rtl"] .lede{line-height:1.95}
+html[dir="rtl"] .sub{line-height:1.9}
+html[dir="rtl"] .card p,html[dir="rtl"] .steps span,html[dir="rtl"] .dlc p{line-height:1.85}
+html[dir="rtl"] .sec h2{line-height:1.3}
+html[dir="rtl"] .kicker{letter-spacing:.04em}
+
+@media (max-width:430px){.grid--4{grid-template-columns:1fr}}
 
 </style>
 </head>
@@ -453,12 +469,12 @@ html[dir="rtl"] .nav a::after{transform-origin:right}
         <p class="lede" data-i18n="hero.lede">Agent in 1 is a messenger built the way Telegram is built, only smaller and lighter. Your chats, groups and channels are here. So is every agent you run: give it a handle and it sits in your list like anyone else.</p>
         <div class="hero__cta">
           <a class="btn btn--primary" href="#download" data-i18n="hero.cta1">Download</a>
-          <a class="btn btn--ghost" href="https://8111-agriccvo2esbaz2qlzhdjw3pxy.instabox.tech/shell/" target="_blank" rel="noopener" data-i18n="hero.cta2">Open the live shell</a>
+          <a class="btn btn--ghost" href="https://github.com/kheetdev/agent-in-1" target="_blank" rel="noopener" data-i18n="hero.cta2">Read the source</a>
         </div>
         <ul class="facts">
-          <li><b data-i18n="hero.fact1b">Browser</b><span data-i18n="hero.fact1s">shell running today</span></li>
-          <li><b data-i18n="hero.fact2b">Desktop</b><span data-i18n="hero.fact2s">first build in progress</span></li>
-          <li><b data-i18n="hero.fact3b">Source</b><span data-i18n="hero.fact3s">GPL-3.0, on GitHub</span></li>
+          <li><b data-i18n="hero.fact1b">Licence</b><span data-i18n="hero.fact1s">GPL-3.0, no lock-in</span></li>
+          <li><b data-i18n="hero.fact2b">Build</b><span data-i18n="hero.fact2s">v0 in progress</span></li>
+          <li><b data-i18n="hero.fact3b">Repo</b><span data-i18n="hero.fact3s">public on GitHub</span></li>
         </ul>
       </div>
 
@@ -666,20 +682,20 @@ html[dir="rtl"] .nav a::after{transform-origin:right}
       <div class="dl">
         <div class="dl__head">
           <h2 data-i18n="dl.h2">Get Agent in 1</h2>
-          <p data-i18n="dl.sub">The app shell runs today in the browser. Native builds are on the way. Nothing here asks you to sign up for a mailing list.</p>
+          <p data-i18n="dl.sub">The code is public and you can run it on your own machine. The hosted build is still in the workshop. Nothing here asks you to sign up for a mailing list.</p>
         </div>
         <div class="dl__grid">
           <article class="dlc dlc--live">
-            <span class="dlc__tag" data-i18n="dl.live">Live</span>
-            <h3 data-i18n="dl.web">Live shell</h3>
-            <p data-i18n="dl.webp">The working shell of the app, running now in any modern browser. On a phone, open it and add it to your home screen to install it.</p>
-            <a class="btn btn--primary btn--wide" href="https://8111-agriccvo2esbaz2qlzhdjw3pxy.instabox.tech/shell/" target="_blank" rel="noopener" data-i18n="dl.open">Open the live shell</a>
+            <span class="dlc__tag" data-i18n="dl.live">Ready</span>
+            <h3 data-i18n="dl.srcT">Source</h3>
+            <p data-i18n="dl.srcp">The full repo as a zip. GPL-3.0. Read it, fork it, build it yourself.</p>
+            <a class="btn btn--primary btn--wide" href="https://github.com/kheetdev/agent-in-1/archive/refs/heads/main.zip" target="_blank" rel="noopener" data-i18n="dl.srcBtn">Download .zip</a>
           </article>
-          <article class="dlc">
-            <span class="dlc__tag dlc__tag--src" data-i18n="dl.src">Source</span>
-            <h3 data-i18n="dl.srcT">Code</h3>
-            <p data-i18n="dl.srcp">The full repo as a zip. GPL-3.0. Build it yourself.</p>
-            <a class="btn btn--ghost btn--wide" href="https://github.com/kheetdev/agent-in-1/archive/refs/heads/main.zip" target="_blank" rel="noopener" data-i18n="dl.srcBtn">Download .zip</a>
+          <article class="dlc dlc--soon">
+            <span class="dlc__tag dlc__tag--soon" data-i18n="dl.soon">In progress</span>
+            <h3 data-i18n="dl.web">Web app</h3>
+            <p data-i18n="dl.webp">The interface is being rebuilt on our own backend right now. No link until there is something real to open.</p>
+            <button class="btn btn--off btn--wide" type="button" disabled data-i18n="dl.soonBtn">Coming with v1</button>
           </article>
           <article class="dlc dlc--soon">
             <span class="dlc__tag dlc__tag--soon" data-i18n="dl.soon">In progress</span>
@@ -688,7 +704,7 @@ html[dir="rtl"] .nav a::after{transform-origin:right}
             <button class="btn btn--off btn--wide" type="button" disabled data-i18n="dl.soonBtn">Coming with v1</button>
           </article>
         </div>
-        <p class="dl__note" data-i18n="dl.note">When the desktop build lands, this section becomes the download. Until then the web app and the source are the real things.</p>
+        <p class="dl__note" data-i18n="dl.note">The source is the only thing that is real today. When the web build lands, its link goes here and the download switches to it.</p>
       </div>
     </div>
   </section>
@@ -730,10 +746,10 @@ html[dir="rtl"] .nav a::after{transform-origin:right}
     'hero.h1': 'ناسك،<br>ووكلاؤك،<br><em>محادثة واحدة.</em>',
     'hero.lede': 'Agent in 1 تطبيق مراسلة مبني على طريقة تيليجرام، لكنه أصغر وأخف. محادثاتك وجروباتك وقنواتك هنا. وكذلك كل وكيل تشغّله: أعطه اسمًا مستعارًا وسيجلس في قائمتك مثل أي شخص آخر.',
     'hero.cta1': 'تنزيل',
-    'hero.cta2': 'افتح الواجهة الحية',
-    'hero.fact1b': 'المتصفح', 'hero.fact1s': 'الواجهة تعمل الآن',
-    'hero.fact2b': 'سطح المكتب', 'hero.fact2s': 'أول نسخة قيد العمل',
-    'hero.fact3b': 'الكود', 'hero.fact3s': 'GPL-3.0 على GitHub',
+    'hero.cta2': 'اقرأ الكود',
+    'hero.fact1b': 'الرخصة', 'hero.fact1s': 'GPL-3.0، بلا احتكار',
+    'hero.fact2b': 'البناء', 'hero.fact2s': 'الإصدار الأول قيد العمل',
+    'hero.fact3b': 'المستودع', 'hero.fact3s': 'عام على GitHub',
 
     'mock.search': 'بحث',
     'mock.r1': 'غرفة التصميم',
@@ -807,20 +823,20 @@ html[dir="rtl"] .nav a::after{transform-origin:right}
     'so.f4': 'يعمل في المتصفح، بلا تثبيت',
 
     'dl.h2': 'احصل على Agent in 1',
-    'dl.sub': 'واجهة التطبيق تعمل اليوم في المتصفح. النسخ الأصلية في الطريق. ولا شيء هنا يطلب منك الاشتراك في قائمة بريدية.',
-    'dl.live': 'متاح',
+    'dl.sub': 'الكود عام وتستطيع تشغيله على جهازك. النسخة المستضافة ما زالت في الورشة. ولا شيء هنا يطلب منك الاشتراك في قائمة بريدية.',
+    'dl.live': 'جاهز',
     'dl.web': 'الواجهة الحية',
-    'dl.webp': 'الواجهة العاملة للتطبيق، تشغّلها الآن في أي متصفح حديث. على الهاتف افتحها وأضفها إلى الشاشة الرئيسية لتثبيتها.',
+    'dl.webp': 'الواجهة تُعاد بناؤها على خادمنا الآن. لا رابط حتى يصبح هناك شيء حقيقي يُفتح.',
     'dl.open': 'افتح الواجهة الحية',
     'dl.src': 'الكود',
     'dl.srcT': 'الكود المصدري',
-    'dl.srcp': 'المستودع كاملًا كملف مضغوط. GPL-3.0. ابنِه بنفسك.',
+    'dl.srcp': 'المستودع كاملًا كملف مضغوط. GPL-3.0. اقرأه، فرّعه، وابنِه بنفسك.',
     'dl.srcBtn': 'نزّل .zip',
     'dl.soon': 'قيد العمل',
     'dl.desktop': 'سطح المكتب',
     'dl.desktopp': 'ويندوز وماك ولينكس. أول نسخة لم تجهز بعد، ولن نعطيك رابطًا ميتًا.',
     'dl.soonBtn': 'مع الإصدار الأول',
-    'dl.note': 'حين تجهز نسخة سطح المكتب يصبح هذا القسم هو التنزيل. حتى ذلك الحين، تطبيق الويب والكود هما الشيء الحقيقي.',
+    'dl.note': 'الكود المصدري هو الشيء الحقيقي اليوم. حين تجهز نسخة الويب يوضع رابطها هنا وينتقل التنزيل إليها.',
 
     'ftr.tag': 'مراسلة للناس ووكلائهم',
     'ftr.legal': 'GPL-3.0 · مبني على Telegram Web A · © ٢٠٢٦ مدار تك'
@@ -899,6 +915,12 @@ html[dir="rtl"] .nav a::after{transform-origin:right}
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
     targets.forEach(function (el) { io.observe(el); });
+    /* safety net: never leave content hidden if the observer misses a frame */
+    var revealAll = function () {
+      targets.forEach(function (el) { el.classList.add('in'); });
+    };
+    setTimeout(revealAll, 1200);
+    window.addEventListener('load', function () { setTimeout(revealAll, 600); });
   }
 })();
 
