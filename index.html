@@ -348,16 +348,17 @@ ul,ol{margin:0;padding:0;list-style:none}
 /* ---------- footer ---------- */
 .ftr{border-top:1px solid var(--line);padding:40px 0 46px;background:var(--bg-2)}
 .ftr__in{display:flex;flex-wrap:wrap;align-items:center;gap:18px 32px}
-.ftr__brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display)}
-.ftr__brand b{font-size:.95rem}
-.ftr__brand span{font-size:.82rem;color:var(--muted);font-family:var(--font-body)}
+.ftr__brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);flex:0 0 auto;white-space:nowrap}
+.ftr__brand b{font-size:.95rem;white-space:nowrap}
+.ftr__brand span{font-size:.82rem;color:var(--muted);font-family:var(--font-body);white-space:normal;min-width:0}
 .ftr__nav{display:flex;flex-wrap:wrap;gap:20px;margin-inline-start:auto;font-size:.86rem;color:var(--ink-2)}
 .ftr__nav a:hover{color:#fff}
 .ftr__legal{width:100%;font-size:.78rem;color:var(--muted);padding-top:18px;border-top:1px solid var(--line)}
 
 /* ---------- reveal on scroll ---------- */
-.rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
-.rv.in{opacity:1;transform:none}
+/* entrance motion: pure CSS, ends visible, never gates content on JS */
+@keyframes rise{from{transform:translateY(12px)}to{transform:none}}
+.hero__copy,.hero__stage,.sec__head,.card,.how li,.cut__col,.dlc,.agents__copy,.agents__art,.source__copy,.source__facts,.dl{animation:rise .7s var(--ease-out) both}
 
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
@@ -399,11 +400,12 @@ ul,ol{margin:0;padding:0;list-style:none}
   .float--msg{display:none}
   .source__facts{grid-template-columns:1fr}
   .ftr__nav{margin-inline-start:0;gap:14px}
+  .ftr__brand{flex-wrap:wrap;row-gap:6px}
+  .ftr__brand span{flex:1 0 100%}
   .agents__ring{width:300px;height:300px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .rv{opacity:1;transform:none}
 }
 
 /* ---------- RTL ---------- */
@@ -961,29 +963,7 @@ html[dir="rtl"] .how p{line-height:1.85}
     });
   }
 
-  /* ---- reveal on scroll ---- */
-  var targets = document.querySelectorAll('.sec__head, .card, .cut__col, .dlc, .agents__copy, .agents__art, .source__copy, .source__facts, .dl__head');
-  if ('IntersectionObserver' in window && !reduce) {
-    targets.forEach(function (el, i) {
-      el.classList.add('rv');
-      el.style.transitionDelay = (Math.min(i % 4, 3) * 60) + 'ms';
-    });
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          en.target.classList.add('in');
-          io.unobserve(en.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-    targets.forEach(function (el) { io.observe(el); });
-    /* safety net: never leave content hidden if the observer misses a frame */
-    var revealAll = function () {
-      targets.forEach(function (el) { el.classList.add('in'); });
-    };
-    setTimeout(revealAll, 1200);
-    window.addEventListener('load', function () { setTimeout(revealAll, 600); });
-  }
+  /* content is visible from first paint; entrance motion lives in CSS only */
 })();
 
 </script>
